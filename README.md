@@ -156,7 +156,15 @@ Language servers:
 - Java uses `jdtls`, which needs JDK 25 or newer to run (`brew install --cask corretto@25`). Neovim starts it with that JDK, so the shell's `JAVA_HOME` and Gradle builds keep using JDK 17.
 - C and C++ use Xcode's `clangd` on macOS so the SDK headers resolve. Projects need a `compile_commands.json` or `compile_flags.txt` for accurate results.
 
-Formatting runs on save for Lua only. Kotlin, Java, C, and C++ format only with `Space l f`, so saving a file in a shared project never reformats code you didn't change. Use `:FormatDisable` for the current buffer or `:FormatDisable!` globally when a project needs different behavior; `:FormatEnable` restores it.
+C++ and Lua format on save. Kotlin, Java and C use manual formatting. Use `:FormatDisable!` for the current buffer or `:FormatDisable` globally. `:FormatEnable` restores formatting.
+
+### Single-file C++ exercises
+
+Install Xcode command line tools and run `brew install clang-format cmake`. Open `nvim main.cpp` and write a program with a `main` function.
+
+- `Space r r` saves, compiles with clang++ in C++17 mode and runs in a terminal split. Type input directly. After the program exits, press Enter to close the split.
+- `Space r c` saves and checks syntax and warnings. Press Enter on a quickfix entry to jump to its line. Close the list with `:cclose`.
+- Both shortcuts use `-Wall -Wextra -Wpedantic`. The executable lives in Neovim’s temporary directory. For multi-file projects use the project build system instead.
 
 ## WezTerm workflow
 

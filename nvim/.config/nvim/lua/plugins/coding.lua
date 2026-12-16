@@ -1,4 +1,4 @@
-local manual_format_filetypes = { java = true, kotlin = true, c = true, cpp = true }
+local manual_format_filetypes = { java = true, kotlin = true, c = true }
 
 -- jdtls needs JDK 25+, but the shell keeps JAVA_HOME on 17 for Android builds.
 local function language_server_java_env()
@@ -126,7 +126,7 @@ return {
         if manual_format_filetypes[vim.bo[bufnr].filetype] then return end
         return { timeout_ms = 1000, lsp_format = "fallback" }
       end,
-      formatters_by_ft = { kotlin = { "ktlint" }, lua = { "stylua" } },
+      formatters_by_ft = { cpp = { "clang-format" }, kotlin = { "ktlint" }, lua = { "stylua" } },
     },
     init = function()
       vim.api.nvim_create_user_command("FormatDisable", function(args)
