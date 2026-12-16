@@ -1,7 +1,7 @@
 # Independent Ghostty setup for keyboard practice.
 font-size = 16
-background-opacity = .70
-background-blur = 20
+background-opacity = .80
+background-blur = 35
 window-padding-x = 10
 window-padding-y = 10
 cursor-style = block
